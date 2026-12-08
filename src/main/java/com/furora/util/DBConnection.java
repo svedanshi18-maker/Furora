@@ -15,15 +15,9 @@ public class DBConnection {
         String user = System.getenv("MYSQLUSER");
         String password = System.getenv("MYSQLPASSWORD");
 
-        // Use local MySQL when Railway variables aren't configured.
-        if (host == null || host.isBlank()) {
-            host = "localhost";
-            port = "3306";
-            database = "furora";
-            user = "root";
-
-            // Replace this with your existing local MySQL password.
-            password = "Vedu@123";
+        if (host == null || port == null || database == null
+                || user == null || password == null) {
+            throw new SQLException("Database environment variables are missing.");
         }
 
         try {
@@ -33,7 +27,7 @@ public class DBConnection {
         }
 
         String url = "jdbc:mysql://" + host + ":" + port + "/" + database
-                + "?useSSL=false&serverTimezone=UTC";
+                + "?sslMode=VERIFY_IDENTITY&tlsVersions=TLSv1.2,TLSv1.3&serverTimezone=UTC";
 
         return DriverManager.getConnection(url, user, password);
     }
