@@ -1,23 +1,18 @@
+
 <%@ page contentType="text/html;charset=UTF-8" %>
+<%@ page import="java.util.List" %>
+<%@ page import="com.furora.servlet.MessagesServlet.Message" %>
+<%@ page import="com.furora.servlet.MessagesServlet.Conversation" %>
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Messages - Furora</title>
 
     <style>
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: Arial, sans-serif;
@@ -31,19 +26,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
         }
 
-        .logo {
-            font-size: 28px;
-            font-weight: bold;
-            color: #6b4f3a;
-        }
-
-        .welcome {
-            color: #555;
-            font-size: 16px;
-        }
+        .logo { font-size: 28px; font-weight: bold; color: #6b4f3a; }
+        .welcome { color: #555; }
 
         .container {
             width: 90%;
@@ -51,27 +38,30 @@
             margin: 40px auto;
         }
 
-        .page-title {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .page-title h1 {
-            color: #4b3621;
-            font-size: 34px;
-            margin-bottom: 8px;
-        }
-
-        .page-title p {
-            color: #777;
-        }
+        .page-title { text-align: center; margin-bottom: 30px; }
+        .page-title h1 { color: #4b3621; font-size: 34px; margin-bottom: 8px; }
+        .page-title p { color: #777; }
 
         .chat-box {
             background: white;
             border-radius: 16px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.10);
             padding: 25px;
         }
+
+        .conversation {
+            display: block;
+            text-decoration: none;
+            color: #333;
+            padding: 18px;
+            border-bottom: 1px solid #eee;
+            border-radius: 10px;
+        }
+
+        .conversation:hover { background: #faf3ed; }
+        .conversation h3 { color: #6b4f3a; margin-bottom: 7px; }
+        .conversation p { color: #777; margin-bottom: 6px; }
+        .conversation small { color: #999; }
 
         .messages {
             min-height: 300px;
@@ -104,38 +94,19 @@
             border-bottom-left-radius: 3px;
         }
 
-        .sender {
-            font-size: 12px;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-
-        .message-text {
-            line-height: 1.5;
-            word-wrap: break-word;
-        }
-
-        .message-time {
-            font-size: 11px;
-            margin-top: 6px;
-            opacity: 0.75;
-        }
+        .sender { font-size: 12px; font-weight: bold; margin-bottom: 5px; }
+        .message-text { line-height: 1.5; word-wrap: break-word; }
+        .message-time { font-size: 11px; margin-top: 6px; opacity: 0.75; }
 
         .no-messages {
             text-align: center;
-            padding: 100px 20px;
+            padding: 70px 20px;
             color: #777;
         }
 
-        .no-messages-icon {
-            font-size: 50px;
-            margin-bottom: 15px;
-        }
+        .no-messages-icon { font-size: 50px; margin-bottom: 15px; }
 
-        .send-form {
-            display: flex;
-            gap: 12px;
-        }
+        .send-form { display: flex; gap: 12px; }
 
         .send-form textarea {
             flex: 1;
@@ -146,11 +117,6 @@
             font-size: 15px;
             resize: none;
             min-height: 55px;
-        }
-
-        .send-form textarea:focus {
-            outline: none;
-            border-color: #b06b3c;
         }
 
         .send-btn {
@@ -164,20 +130,12 @@
             cursor: pointer;
         }
 
-        .send-btn:hover {
-            background: #8f512d;
-        }
-
         .back-btn {
             display: inline-block;
             margin-top: 25px;
             color: #6b4f3a;
             text-decoration: none;
             font-weight: bold;
-        }
-
-        .back-btn:hover {
-            color: #b06b3c;
         }
 
         footer {
@@ -189,213 +147,164 @@
         }
 
         @media (max-width: 650px) {
-
             header {
                 padding: 20px;
                 flex-direction: column;
                 gap: 10px;
             }
 
-            .chat-box {
-                padding: 15px;
-            }
-
-            .message {
-                max-width: 85%;
-            }
-
-            .send-form {
-                flex-direction: column;
-            }
-
-            .send-btn {
-                padding: 13px;
-            }
-
+            .chat-box { padding: 15px; }
+            .message { max-width: 85%; }
+            .send-form { flex-direction: column; }
+            .send-btn { padding: 13px; }
         }
-
     </style>
-
 </head>
 
 <body>
 
-
 <header>
-
-    <div class="logo">
-        Furora 🐾
-    </div>
-
-    <div class="welcome">
-        Welcome, ${sessionScope.userName}!
-    </div>
-
+    <div class="logo">Furora 🐾</div>
+    <div class="welcome">Welcome, ${sessionScope.userName}!</div>
 </header>
-
 
 <main class="container">
 
-
     <div class="page-title">
-
-        <h1>
-            💬 Messages
-        </h1>
-
-        <p>
-            Communicate with the other person regarding the adoption.
-        </p>
-
+        <h1>💬 Messages</h1>
+        <p>Communicate with adopters regarding adoption.</p>
     </div>
-
 
     <div class="chat-box">
 
+        <%
+            Boolean isInbox = (Boolean) request.getAttribute("isInbox");
+            Integer currentUserId = (Integer) session.getAttribute("userId");
+        %>
 
-        <div class="messages">
+        <% if (Boolean.TRUE.equals(isInbox)) { %>
+
+            <h2 style="color:#6b4f3a; margin-bottom:15px;">
+                Your Conversations
+            </h2>
 
             <%
-                java.util.List<com.furora.servlet.MessagesServlet.Message>
-                        messages =
-                        (java.util.List<com.furora.servlet.MessagesServlet.Message>)
-                                request.getAttribute("messages");
-
-                Integer currentUserId =
-                        (Integer) session.getAttribute("userId");
+                List<Conversation> conversations =
+                    (List<Conversation>) request.getAttribute("conversations");
             %>
 
+            <% if (conversations != null && !conversations.isEmpty()) { %>
 
-            <% if (messages != null && !messages.isEmpty()) { %>
+                <% for (Conversation conversation : conversations) { %>
 
+                    <a class="conversation"
+                       href="<%= request.getContextPath() %>/messages?userId=<%= conversation.getOtherUserId() %>">
 
-                <% for (com.furora.servlet.MessagesServlet.Message msg
-                        : messages) { %>
+                        <h3>👤 <%= conversation.getOtherUserName() %></h3>
 
+                        <p><%= conversation.getLastMessage() %></p>
 
-                    <%
-                        boolean isMyMessage =
-                                msg.getSenderId() == currentUserId;
-                    %>
+                        <small><%= conversation.getLastSentAt() %></small>
 
-
-                    <div class="message
-                        <%= isMyMessage
-                                ? "my-message"
-                                : "other-message" %>">
-
-
-                        <div class="sender">
-
-                            <%= isMyMessage
-                                    ? "You"
-                                    : msg.getSenderName() %>
-
-                        </div>
-
-
-                        <div class="message-text">
-
-                            <%= msg.getMessage() %>
-
-                        </div>
-
-
-                        <div class="message-time">
-
-                            <%= msg.getSentAt() %>
-
-                        </div>
-
-
-                    </div>
-
+                    </a>
 
                 <% } %>
 
-
             <% } else { %>
 
-
                 <div class="no-messages">
-
-                    <div class="no-messages-icon">
-                        💬
-                    </div>
-
-                    <h3>
-                        No messages yet
-                    </h3>
-
-                    <p>
-                        Start the conversation by sending a message.
-                    </p>
-
+                    <div class="no-messages-icon">💬</div>
+                    <h3>No conversations yet</h3>
+                    <p>Your existing conversations will appear here.</p>
                 </div>
-
 
             <% } %>
 
+        <% } else { %>
 
-        </div>
+            <%
+                List<Message> messages =
+                    (List<Message>) request.getAttribute("messages");
 
+                Integer otherUserId =
+                    (Integer) request.getAttribute("otherUserId");
+            %>
 
-        <form
-                action="send-message"
-                method="post"
-                class="send-form">
+            <h2 style="color:#6b4f3a; margin-bottom:15px;">
+                Conversation
+            </h2>
 
+            <div class="messages">
 
-            <input
-                    type="hidden"
-                    name="receiverId"
-                    value="${otherUserId}"
-            >
+                <% if (messages != null && !messages.isEmpty()) { %>
 
+                    <% for (Message msg : messages) { %>
 
-            <textarea
-                    name="message"
-                    placeholder="Type your message..."
-                    required
-            ></textarea>
+                        <%
+                            boolean isMyMessage =
+                                msg.getSenderId() == currentUserId;
+                        %>
 
+                        <div class="message <%= isMyMessage ? "my-message" : "other-message" %>">
 
-            <button
-                    type="submit"
-                    class="send-btn">
+                            <div class="sender">
+                                <%= isMyMessage ? "You" : msg.getSenderName() %>
+                            </div>
 
-                Send
+                            <div class="message-text">
+                                <%= msg.getMessage() %>
+                            </div>
 
-            </button>
+                            <div class="message-time">
+                                <%= msg.getSentAt() %>
+                            </div>
 
+                        </div>
 
-        </form>
+                    <% } %>
 
+                <% } else { %>
 
-        <a
-                href="index.html"
-                class="back-btn">
+                    <div class="no-messages">
+                        <div class="no-messages-icon">💬</div>
+                        <h3>No messages yet</h3>
+                        <p>Start the conversation by sending a message.</p>
+                    </div>
 
-            ← Back to Home
+                <% } %>
 
+            </div>
+
+            <form action="<%= request.getContextPath() %>/send-message"
+                  method="post"
+                  class="send-form">
+
+                <input type="hidden"
+                       name="receiverId"
+                       value="<%= otherUserId %>">
+
+                <textarea name="message"
+                          placeholder="Type your message..."
+                          required></textarea>
+
+                <button type="submit" class="send-btn">Send</button>
+
+            </form>
+
+        <% } %>
+
+        <a href="<%= request.getContextPath() %>/messages"
+           class="back-btn">
+            ← Back to Conversations
         </a>
-
 
     </div>
 
-
 </main>
 
-
 <footer>
-
-    <p>
-        © 2026 Furora | A New Beginning for Every Pet
-    </p>
-
+    <p>© 2026 Furora | A New Beginning for Every Pet</p>
 </footer>
 
-
 </body>
-
 </html>
