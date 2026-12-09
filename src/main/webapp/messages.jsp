@@ -6,13 +6,19 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Messages - Furora</title>
 
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
         body {
             font-family: Arial, sans-serif;
@@ -29,8 +35,15 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.08);
         }
 
-        .logo { font-size: 28px; font-weight: bold; color: #6b4f3a; }
-        .welcome { color: #555; }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #6b4f3a;
+        }
+
+        .welcome {
+            color: #555;
+        }
 
         .container {
             width: 90%;
@@ -38,9 +51,20 @@
             margin: 40px auto;
         }
 
-        .page-title { text-align: center; margin-bottom: 30px; }
-        .page-title h1 { color: #4b3621; font-size: 34px; margin-bottom: 8px; }
-        .page-title p { color: #777; }
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title h1 {
+            color: #4b3621;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: #777;
+        }
 
         .chat-box {
             background: white;
@@ -58,10 +82,23 @@
             border-radius: 10px;
         }
 
-        .conversation:hover { background: #faf3ed; }
-        .conversation h3 { color: #6b4f3a; margin-bottom: 7px; }
-        .conversation p { color: #777; margin-bottom: 6px; }
-        .conversation small { color: #999; }
+        .conversation:hover {
+            background: #faf3ed;
+        }
+
+        .conversation h3 {
+            color: #6b4f3a;
+            margin-bottom: 7px;
+        }
+
+        .conversation p {
+            color: #777;
+            margin-bottom: 6px;
+        }
+
+        .conversation small {
+            color: #999;
+        }
 
         .messages {
             min-height: 300px;
@@ -94,9 +131,22 @@
             border-bottom-left-radius: 3px;
         }
 
-        .sender { font-size: 12px; font-weight: bold; margin-bottom: 5px; }
-        .message-text { line-height: 1.5; word-wrap: break-word; }
-        .message-time { font-size: 11px; margin-top: 6px; opacity: 0.75; }
+        .sender {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .message-text {
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        .message-time {
+            font-size: 11px;
+            margin-top: 6px;
+            opacity: 0.75;
+        }
 
         .no-messages {
             text-align: center;
@@ -104,9 +154,15 @@
             color: #777;
         }
 
-        .no-messages-icon { font-size: 50px; margin-bottom: 15px; }
+        .no-messages-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
 
-        .send-form { display: flex; gap: 12px; }
+        .send-form {
+            display: flex;
+            gap: 12px;
+        }
 
         .send-form textarea {
             flex: 1;
@@ -117,6 +173,11 @@
             font-size: 15px;
             resize: none;
             min-height: 55px;
+        }
+
+        .send-form textarea:focus {
+            outline: none;
+            border-color: #b06b3c;
         }
 
         .send-btn {
@@ -130,12 +191,20 @@
             cursor: pointer;
         }
 
+        .send-btn:hover {
+            background: #8f512d;
+        }
+
         .back-btn {
             display: inline-block;
             margin-top: 25px;
             color: #6b4f3a;
             text-decoration: none;
             font-weight: bold;
+        }
+
+        .back-btn:hover {
+            color: #b06b3c;
         }
 
         footer {
@@ -153,10 +222,21 @@
                 gap: 10px;
             }
 
-            .chat-box { padding: 15px; }
-            .message { max-width: 85%; }
-            .send-form { flex-direction: column; }
-            .send-btn { padding: 13px; }
+            .chat-box {
+                padding: 15px;
+            }
+
+            .message {
+                max-width: 85%;
+            }
+
+            .send-form {
+                flex-direction: column;
+            }
+
+            .send-btn {
+                padding: 13px;
+            }
         }
     </style>
 </head>
@@ -165,7 +245,10 @@
 
 <header>
     <div class="logo">Furora 🐾</div>
-    <div class="welcome">Welcome, ${sessionScope.userName}!</div>
+
+    <div class="welcome">
+        Welcome, ${sessionScope.userName}!
+    </div>
 </header>
 
 <main class="container">
@@ -179,7 +262,8 @@
 
         <%
             Boolean isInbox = (Boolean) request.getAttribute("isInbox");
-            Integer currentUserId = (Integer) session.getAttribute("userId");
+            Integer currentUserId =
+                (Integer) session.getAttribute("userId");
         %>
 
         <% if (Boolean.TRUE.equals(isInbox)) { %>
@@ -200,11 +284,17 @@
                     <a class="conversation"
                        href="<%= request.getContextPath() %>/messages?userId=<%= conversation.getOtherUserId() %>">
 
-                        <h3>👤 <%= conversation.getOtherUserName() %></h3>
+                        <h3>
+                            👤 <%= conversation.getOtherUserName() %>
+                        </h3>
 
-                        <p><%= conversation.getLastMessage() %></p>
+                        <p>
+                            <%= conversation.getLastMessage() %>
+                        </p>
 
-                        <small><%= conversation.getLastSentAt() %></small>
+                        <small>
+                            <%= conversation.getLastSentAt() %>
+                        </small>
 
                     </a>
 
@@ -287,16 +377,18 @@
                           placeholder="Type your message..."
                           required></textarea>
 
-                <button type="submit" class="send-btn">Send</button>
+                <button type="submit" class="send-btn">
+                    Send
+                </button>
 
             </form>
 
-        <% } %>
+            <a href="<%= request.getContextPath() %>/messages"
+               class="back-btn">
+                ← Back to Conversations
+            </a>
 
-        <a href="<%= request.getContextPath() %>/messages"
-           class="back-btn">
-            ← Back to Conversations
-        </a>
+        <% } %>
 
     </div>
 
